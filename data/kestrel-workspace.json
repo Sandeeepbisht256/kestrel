@@ -1,0 +1,102 @@
+{
+  "tasks": [
+    {
+      "id": "tsk-1",
+      "title": "Inspect kitchen faucet aerator for low water pressure",
+      "notes": "Check gasket wear and mineral buildup using Visual Repair camera.",
+      "priority": "high",
+      "category": "repair",
+      "dueDate": "2026-11-30",
+      "dueTime": "17:30",
+      "completed": false,
+      "createdAt": "2026-11-30T12:48:06.726Z"
+    },
+    {
+      "id": "tsk-2",
+      "title": "Refactor API rate limiter middleware to sliding window",
+      "notes": "Add unit tests covering burst edge cases.",
+      "priority": "high",
+      "category": "engineering",
+      "dueDate": "2026-11-30",
+      "dueTime": "14:00",
+      "completed": false,
+      "createdAt": "2026-11-30T12:48:06.726Z"
+    },
+    {
+      "id": "tsk-3",
+      "title": "Order replacement USB-C braided cable and thermal paste",
+      "priority": "medium",
+      "category": "errand",
+      "dueDate": "2026-12-01",
+      "completed": false,
+      "createdAt": "2026-11-30T12:48:06.726Z"
+    },
+    {
+      "id": "tsk-4",
+      "title": "Review quarterly budget spreadsheet and tax deductions",
+      "priority": "low",
+      "category": "personal",
+      "dueDate": "2026-12-01",
+      "completed": true,
+      "createdAt": "2026-11-30T12:48:06.726Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Morning Engineering Deep Work",
+      "date": "2026-11-30",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "category": "focus",
+      "location": "Home Office",
+      "notes": "Core API refactor & test suite."
+    },
+    {
+      "id": "evt-2",
+      "title": "Architecture Sync with Product Team",
+      "date": "2026-11-30",
+      "startTime": "13:30",
+      "endTime": "14:15",
+      "category": "meeting",
+      "location": "Video Call"
+    },
+    {
+      "id": "evt-3",
+      "title": "Hardware Bench: Desk Lamp Dimmer Fix",
+      "date": "2026-11-30",
+      "startTime": "18:00",
+      "endTime": "18:45",
+      "category": "repair",
+      "location": "Workbench"
+    },
+    {
+      "id": "evt-4",
+      "title": "Sprint Planning & Weekly Review",
+      "date": "2026-12-01",
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "category": "meeting",
+      "location": "Video Call"
+    }
+  ],
+  "snippets": [
+    {
+      "id": "snp-1",
+      "title": "Retry with Exponential Backoff",
+      "language": "javascript",
+      "explanation": "Utility function that retries async operations with jittered exponential backoff.",
+      "code": "async function retryWithBackoff(fn, maxRetries = 3, baseDelayMs = 200) {\n  for (let attempt = 0; attempt <= maxRetries; attempt++) {\n    try {\n      return await fn();\n    } catch (error) {\n      if (attempt === maxRetries) throw error;\n      const jitter = Math.random() * 50;\n      const delay = baseDelayMs * Math.pow(2, attempt) + jitter;\n      console.log(`Attempt ${attempt + 1} failed. Retrying in ${Math.round(delay)}ms...`);\n      await new Promise((resolve) => setTimeout(resolve, delay));\n    }\n  }\n}\n\n// Quick runnable test\nlet count = 0;\nretryWithBackoff(async () => {\n  count++;\n  if (count < 3) throw new Error('Transient network timeout');\n  return { ok: true, attempts: count };\n}).then((res) => console.log('Result:', res));",
+      "updatedAt": "2026-11-30T12:48:06.726Z"
+    },
+    {
+      "id": "snp-2",
+      "title": "Interactive Pomodoro Focus Widget",
+      "language": "html",
+      "explanation": "Self-contained HTML/CSS/JS 25-minute focus timer ready to preview.",
+      "code": "<!doctype html>\n<html>\n<head>\n<style>\n  body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: grid; place-items: center; height: 100vh; margin: 0; }\n  .card { border: 1px solid #334155; background: #1e293b; padding: 28px 36px; border-radius: 12px; text-align: center; }\n  .time { font-size: 48px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 12px 0 20px; letter-spacing: -0.02em; }\n  button { background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; margin: 0 4px; }\n  button.secondary { background: #334155; }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <div style=\"font-size: 13px; color: #94a3b8;\">Focus Timer</div>\n    <div class=\"time\" id=\"display\">25:00</div>\n    <div>\n      <button onclick=\"toggle()\" id=\"btn\">Start</button>\n      <button class=\"secondary\" onclick=\"reset()\">Reset</button>\n    </div>\n  </div>\n  <script>\n    let seconds = 25 * 60, timer = null;\n    function render() {\n      const m = String(Math.floor(seconds / 60)).padStart(2, '0');\n      const s = String(seconds % 60).padStart(2, '0');\n      document.getElementById('display').textContent = m + ':' + s;\n    }\n    function toggle() {\n      if (timer) { clearInterval(timer); timer = null; document.getElementById('btn').textContent = 'Start'; return; }\n      document.getElementById('btn').textContent = 'Pause';\n      timer = setInterval(() => { if (seconds > 0) { seconds--; render(); } }, 1000);\n    }\n    function reset() { clearInterval(timer); timer = null; seconds = 25 * 60; document.getElementById('btn').textContent = 'Start'; render(); }\n  </script>\n</body>\n</html>",
+      "updatedAt": "2026-11-30T12:48:06.726Z"
+    }
+  ],
+  "diagnostics": []
+}

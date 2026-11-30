@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel",
+  "description": "Personal AI operations assistant for managing tasks, writing code, diagnosing physical repairs via camera, and scheduling.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
